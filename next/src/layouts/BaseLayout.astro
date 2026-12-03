@@ -18,6 +18,7 @@ const base = import.meta.env.BASE_URL;      // '/BlogVuePress/'
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE).href;
 const path = Astro.url.pathname;
 const prod = import.meta.env.PROD;
+const viewEndpoint = import.meta.env.PUBLIC_VIEW_COUNTER_URL || "";
 
 const nav = [
   { label: '首页', href: base },
@@ -32,7 +33,7 @@ function current(href) {
 }
 ---
 <!DOCTYPE html>
-<html lang="zh-CN" data-base={base} data-prod={prod ? '1' : '0'}>
+<html lang="zh-CN" data-base={base} data-prod={prod ? '1' : '0'} data-view-endpoint={viewEndpoint}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -131,5 +132,6 @@ function current(href) {
   <div class="progress"><i id="progBar"></i></div>
 
   <script is:inline src={`${base}js/site.js`} defer></script>
+  <script is:inline src={`${base}js/view-counter.js`} defer></script>
 </body>
 </html>

@@ -80,6 +80,13 @@ const statusLabel = { online: '已上线', beta: '公测中', wip: '开发中', 
       <div class="stat"><b data-count={tags.length}>{tags.length}</b><span>个标签</span></div>
     </section>
 
+    <div class="view-strip" data-view-counter aria-label="站点浏览数据">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1.5 8s2.4-4.2 6.5-4.2S14.5 8 14.5 8s-2.4 4.2-6.5 4.2S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="1.8"/></svg>
+      <span>本站累计浏览 <b data-view-count="site">—</b> 次</span>
+      <span>今日 <b data-view-count="today">—</b> 次</span>
+      <span>独立访客 <b data-view-count="uv">—</b> 人</span>
+    </div>
+
     <section>
       <div class="sec-head">
         <div>

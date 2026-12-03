@@ -125,13 +125,42 @@ next/
 | 多语言代码块切换 / tabs / MathJax | 未接。原文无 tabs；`$...$` 全是 JSP EL 表达式与 Java 内部类符号，没有 LaTeX 公式，接 KaTeX 会误渲染中文 |
 | 图片懒加载 / 点击放大 | `loading` + lightbox |
 | 字数 / 阅读时长 | 构建时统计，文章页展示 |
-| 浏览量 / 访问排名（busuanzi） | 未接第三方计数，避免外链脚本拖慢静态站 |
+| 浏览量 / 访问排名（busuanzi） | 改为自建 Cloudflare 计数：文章页显示阅读量，首页显示累计浏览 / 今日浏览 / 独立访客；不加载第三方外链脚本 |
 | PWA / 新内容提示 | `sw.js` network-first + 离线回退；仅在 `npm run build` 产物中注册 |
 | sitemap / robots / canonical / RSS | 全部保留，sitemap 由 `@astrojs/sitemap` 生成 |
 | 百度统计 / 站点验证 | 沿用原站真实 ID，**仅生产构建加载**，本地预览不污染统计 |
 | 响应式导航 | 断点 1024 / 768 / 640；顶部导航在 ≤768px 隐藏，改由汉堡按钮展开抽屉（原站阈值是 1360px，新版按内容实际溢出点重定） |
 | GitHub 编辑链接 | 未接，可由文章页 `code` 拼出 |
-| `deploy_api.py`（Git Data API） | 通道仍可用，但脚本 `DIST` 仍指向旧站 `docs/.vuepress/dist`；切换到 `next/dist` 需改 2 行，尚未执行 |
+| `deploy_api.py`（Git Data API） | `DIST` 已指向 `next/dist`；api 调用改用 curl 并带断点缓存，发布到 `gh-pages` 分支 |
+
+## 浏览量计数（Cloudflare）
+
+代码位置：仓库根目录 `counter-worker/`；前端脚本：`public/js/view-counter.js`。
+
+计数核心用 SQLite-backed Durable Object，不用 Workers KV。原因是 KV 免费版每天只有 1,000 次写入，会把 PV 卡在 1,000/天；Durable Object 可以原子累加，免费计划同样支持，且无需手动建 KV namespace。
+
+部署步骤：
+
+1. 打开 `https://dash.cloudflare.com/` 注册/登录，Free 计划即可，不需要升级或绑卡。
+2. 在本机执行：
+
+   ```bash
+   cd counter-worker
+   npm install
+   npx wrangler login
+   npm run deploy
+   ```
+
+3. 部署完成后得到 `https://blog-view-counter.<你的子域>.workers.dev`，接口地址是它后面加 `/count`。
+4. 在 `next/` 把 `.env.example` 复制为 `.env`，填入：
+
+   ```bash
+   PUBLIC_VIEW_COUNTER_URL=https://blog-view-counter.<你的子域>.workers.dev/count
+   ```
+
+5. 执行 `npm run build`，发布 `next/dist`。未配置该变量时前端不会发请求，本地预览不会污染数据。
+
+计数口径：PV 每次正式页面加载 +1；UV 用本地随机 ID 去重，24 小时内只算一次；日期按 Asia/Shanghai 归日；接口失败时隐藏数字位，不显示假数字。CORS 默认只放行 `https://zhangchang47.github.io` 与本地 4321 端口，如需追加域名，在 Worker 环境里设置 `ALLOWED_ORIGINS`，多个域名用逗号分隔。
 
 ---
 

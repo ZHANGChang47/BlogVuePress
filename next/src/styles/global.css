@@ -142,6 +142,10 @@ a.chip:hover{transform:translateY(-4px) scale(1.04);border-color:var(--mint);col
   background:linear-gradient(100deg,var(--violet),var(--mint));
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{display:block;font:10px/1.6 var(--mono);color:var(--muted);margin-top:8px;letter-spacing:.06em}
+.view-strip{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 18px;
+  margin-top:16px;font:11px/1.6 var(--mono);color:var(--muted)}
+.view-strip svg{width:14px;height:14px;stroke:var(--violet)}
+.view-strip b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 
 /* ---------------- 玻璃卡 ---------------- */
 .glass-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -283,6 +287,9 @@ pre{white-space:pre;overflow:auto}
 .post-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;
   font:10px/1 var(--mono);color:var(--muted)}
 .post-meta span{border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:var(--glass)}
+.view-pill{display:inline-flex;align-items:center;gap:6px}
+.view-pill svg{width:12px;height:12px;stroke:var(--violet)}
+.view-pill span{border:0;background:none;padding:0;font-variant-numeric:tabular-nums}
 /* 正文用不透明底，不叠玻璃模糊层 —— 长文可读性的硬边界 */
 .prose{background:var(--bg-solid);border:1px solid var(--line);border-radius:var(--radius);
   padding:40px 44px;box-shadow:var(--shadow);font-size:14px;line-height:1.95;color:var(--ink);
