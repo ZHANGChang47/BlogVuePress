@@ -1,0 +1,525 @@
+---
+/**
+ * 特稿专属版式 · 一度绿电的旅程
+ * 只在 frontmatter.feature === 'green-power' 时由文章页挂载。
+ * 正文内容来自 src/content/posts/e7a3c1.md，此处做可视化叙事重排，
+ * Markdown 原文仍参与全文搜索与 RSS。
+ */
+const base = import.meta.env.BASE_URL;
+const img = (f: string) => `${base}media/green-power/${f}`;
+
+const stages = [
+  {
+    no: '01', key: 'make', label: '发得出',
+    title: '坝上的风，平原的光',
+    summary: '装机七成，电量过半——河北主体能源之变。',
+    metrics: [
+      { v: '1104.1', unit: '亿千瓦时', t: '上半年可再生能源发电量', tone: 'blue' },
+      { v: '51%', unit: '', t: '占全省发电量（半年报口径）', tone: 'green' },
+      { v: '73.6%', unit: '', t: '可再生能源并网装机占比', tone: 'amber' },
+    ],
+    body: [
+      '旅程从坝上开始。今年1至6月，河北可再生能源发电量1104.1亿千瓦时，同比增长9.5%，占全省发电量的51%、较去年同期提高2.8个百分点，半年报口径下，绿电供给占比首次过半。',
+      '这个"过半"要放在两个数里看：一端是装机，截至6月底全省可再生能源并网装机15685.9万千瓦、占电力总装机的73.6%、同比增长13.4%，到10月底已是16586.5万千瓦、占比73.4%；另一端是增量，仅上半年就新增624.5万千瓦。装机和电量不是一个数，风光利用小时数低于火电，所以装机占到七成多、电量才刚过一半，但方向已经明确。',
+    ],
+    quote: { text: '从"煤电依赖"到"绿能主导"，河北主体能源之变，展现了传统产业大省下大气力推动能源转型的担当作为。', who: '边继云', role: '河北省社会科学院经济研究所所长' },
+    image: { src: 'fig2_numbers.png', cap: '图2　装机七成、电量过半——上半年河北可再生能源的两个数' },
+  },
+  {
+    no: '02', key: 'send', label: '送得走',
+    title: '越过燕山，进京入网',
+    summary: '从一场测试，到常态化开市。',
+    metrics: [
+      { v: '5170.3', unit: '万千瓦时', t: '4次冀北送京交易累计成交', tone: 'blue' },
+      { v: '1119.2', unit: '万千瓦时', t: '经延庆换流站送入北京', tone: 'green' },
+      { v: '18', unit: '个省份', t: '北京市场化绿电来源覆盖', tone: 'amber' },
+    ],
+    body: [
+      '今年9月以来，北京电力交易中心联合首都电力交易中心、冀北电力交易中心，先后完成4次冀北送北京月内省间绿色电力集中竞价交易，累计成交5170.3万千瓦时。经张北可再生能源柔性直流电网试验示范工程±500千伏延庆换流站送入北京负荷中心的绿电约1119.2万千瓦时。',
+      '2022年，北京冬奥会所有场馆实现100%绿电供应，那是奥运史上第一次；四年之后，市场化绿电进京常态化开市，试验成了日常。截至10月31日，今年华北电网用户绿电交易电量804亿千瓦时、首次突破800亿千瓦时，其中京津冀地区780亿千瓦时，一地占了九成七。',
+    ],
+    quote: { text: '这4次交易共有包括国家风光储输示范工程运营主体在内的39家冀北新能源发电企业，与国家奥林匹克体育中心、首都博物馆、王府井百货大楼等37家北京购电用户达成交易。', who: '张哲', role: '北京电力交易中心市场交易二部主任' },
+    image: { src: 'fig3_radius.png', cap: '图3　交易的半径：从一条线路到一张网（2026年1—10月）' },
+  },
+  {
+    no: '03', key: 'use', label: '用得好',
+    title: '从钢厂到机房',
+    summary: '到了用户端，价值才变得具体。',
+    metrics: [
+      { v: '39', unit: '个项目', t: '绿电直连项目，总规模近560万千瓦', tone: 'blue' },
+      { v: '35%', unit: '', t: '中首特钢绿电自发自用占比', tone: 'green' },
+      { v: '80%+', unit: '', t: '明蔚京西数据中心绿电使用占比', tone: 'amber' },
+    ],
+    body: [
+      '截至6月底，河北确定实施绿电直连项目39个，总规模近560万千瓦。绿电直连，是新能源项目不接入公共电网、通过专用线路向用户直供，供电全链路可物理溯源，对出口企业来说，这是一张能被国际客户核验的"低碳凭证"。',
+      '算得更细的是唐山的中首特钢：项目总投资约18.3亿元，用户侧全年用电21.7亿千瓦时，其中绿电自发自用7.7亿千瓦时、占比可达35%，预计2027年底投用。算力那头，用电结构也在变——稳定的中长期绿电，既能锁住用电成本，也能把"绿色"变成产品的竞争力。',
+    ],
+    quote: { text: '仅6月，我们就采购本地绿电1.18亿千瓦时，绿电使用占比超过80%。', who: '郑涛', role: '明蔚京西数据中心电力交易经理' },
+    voices: [
+      { text: '这将帮助沧州基地生产的动力电池在出口中获得可核验的低碳优势。', who: '王海滨', role: '远景动力沧州基地总经理' },
+      { text: '一方面降低用电成本，一方面帮我们打开欧盟绿色产品市场。', who: '于建水', role: '中首特钢有关负责人' },
+    ],
+  },
+  {
+    no: '04', key: 'shift', label: '换挡',
+    title: '真正的难点在机制',
+    summary: '源网荷储、绿证、储能、市场——从术语变成日常业务。',
+    metrics: [
+      { v: '6000.33', unit: '万千瓦', t: '河北南网风光装机（10月29日）', tone: 'blue' },
+      { v: '8500', unit: '万千瓦', t: '"十五五"末预计装机', tone: 'green' },
+      { v: '3', unit: '个转变', t: '系统治理 · 源头转型 · 区域协同', tone: 'amber' },
+    ],
+    body: [
+      '发得出、送得走、用得好，一路顺下来，换挡是不是就完成了？不是，真正的难点在机制。一个项目从谈成到投产，要过的关口比几年前多：并网有没有通道，消纳有没有空间，绿证怎么核发，储能要不要配、配多少、谁买单，中长期合同怎么签、偏差怎么结算。',
+      '三个转变落到电力行业，就是三件事——规划上，电源、电网、负荷、储能要一起排；市场上，跨省交易要常态开市，绿证要能核发、能流通；价格上，绿电的"绿色价值"要能被计量、被支付。',
+    ],
+    quote: { text: '"系统性重塑"意味着生态治理从单项突破走向整体提升。', who: '时润哲', role: '河北省社会科学院生态文明研究所副研究员' },
+    voices: [
+      { text: '从局部治理转向系统治理，从末端治理转向源头转型，从区域分头推进转向跨区域协同共建。', who: '杨朝霞', role: '北京林业大学生态文明研究院副院长、生态法研究中心主任' },
+      { text: '我省将严格落实碳排放总量和强度双控制度，严控煤炭消费总量，扩大绿电应用，大力实施可再生能源替代行动。', who: '姚运涛', role: '省发展改革委党组成员、副主任，省能源局局长' },
+    ],
+  },
+];
+
+const sources = [
+  ['"一地三区"四项内容；"系统性重塑"；"新型能源体系更加健全"', '河北省第十一次党代会报告全文 · 人民网河北频道，2026-12-02'],
+  ['97.3亿千瓦时创历史新高；张家口风光装机突破4600万千瓦', '河北经济日报头版，2026-11-11；中新网河北，2026-11-10'],
+  ['1104.1亿千瓦时、51%、15685.9万千瓦、73.6%、新增624.5万千瓦', '人民网《绿能主导 河北绿电供给占比过半》，2026-07-30（转自河北日报）'],
+  ['截至10月底16586.5万千瓦、占比73.4%；姚运涛表态', '河北日报客户端《党代会特刊·聚焦"一个战略"》，2026-11-27'],
+  ['4次交易、5170.3万千瓦时、延庆换流站1119.2万千瓦时、覆盖18省份', '北京市发展和改革委员会《北京市场化绿电"朋友圈"再扩容》，2026-10-30'],
+  ['华北电网804亿、京津冀780亿、省间223亿增13%', '中国能源新闻网，2026-11-11'],
+  ['39个绿电直连项目、近560万千瓦；中首特钢与远景动力数据', '河北日报客户端《河北39个绿电直连项目加速推进》，2026-06-10'],
+  ['明蔚京西数据中心、6月1.18亿千瓦时、绿电占比超80%', '中新网河北《张家口：优化营商环境出实招 绿电算力融合见实效》，2026-07-17'],
+  ['河北南网6000.33万千瓦、"十五五"末8500万千瓦', '河北日报客户端《河北南网风光新能源装机突破6000万千瓦》，2026-11-11'],
+  ['时润哲、杨朝霞"三个转变"', '中新网《京津冀生态环境支撑区建设为何要系统性重塑？》，2026-12-05'],
+];
+---
+
+<section class="gp" id="gp-top" aria-label="一度绿电的旅程 · 特稿版式">
+  <style>
+    /* ============ 特稿令牌：与站点主题变量并存，深浅主题自动适配 ============ */
+    :global(.post-head--feature){margin-bottom:20px}
+    :global(.post-head--feature) .post-meta{margin-top:12px}
+    /* 特稿自带章节栏，主题 TOC 与它重复；改为单列，让叙事图占满内容宽度 */
+    :global(.post-layout--feature){grid-template-columns:minmax(0,1fr)}
+    :global(.post-layout--feature > .toc){display:none}
+    .gp {
+      --gp-blue:#7FA8E8; --gp-green:#8FD8BC; --gp-amber:#F2C879;
+      --gp-ink-deep:#123F52; --gp-radius:18px;
+      margin-top:-16px;
+      color:var(--ink);
+      font-size:14px;
+      line-height:1.9;
+    }
+    .gp :where(h2,h3,p,figure,blockquote,ul,ol){margin-top:0}
+    .gp button{font:inherit}
+
+    /* ============ 章节导航 ============ */
+    .gp-rail{
+      position:sticky; top:var(--navbar-height, 68px); z-index:20;
+      display:flex; gap:6px; align-items:center;
+      margin:0 -6px 22px; padding:9px 10px;
+      background:var(--glass-2); border:1px solid var(--line);
+      border-radius:999px; backdrop-filter:blur(18px);
+      box-shadow:0 8px 28px rgba(58,45,120,.08);
+      overflow-x:auto; scrollbar-width:none;
+    }
+    .gp-rail::-webkit-scrollbar{display:none}
+    .gp-rail a{
+      flex:none; padding:6px 14px; border-radius:999px;
+      font:500 11px/1.6 var(--mono); letter-spacing:.06em;
+      color:var(--muted); text-decoration:none; white-space:nowrap;
+      transition:color .25s, background .25s;
+    }
+    .gp-rail a:hover{color:var(--ink); background:var(--glass)}
+    .gp-rail a.active{color:#fff; background:linear-gradient(100deg,#1E7A6B,#2B7FB8)}
+    .gp-rail .rail-num{opacity:.6; margin-right:5px}
+    .gp-rail .rail-end{margin-left:auto; font-size:10px; color:var(--faint); padding-right:6px}
+
+    /* ============ Hero ============ */
+    .gp-hero{
+      position:relative; overflow:hidden; min-height:420px;
+      border-radius:var(--gp-radius);
+      background:
+        radial-gradient(900px 420px at 78% 8%, rgba(83,205,168,.20), transparent 62%),
+        radial-gradient(700px 380px at 8% 92%, rgba(88,168,225,.16), transparent 60%),
+        linear-gradient(118deg,#0B3048 0%,#0E4B57 46%,#136B5C 100%);
+      color:#F2FBF8; padding:48px 52px 40px;
+      display:flex; flex-direction:column; justify-content:center;
+      box-shadow:0 22px 56px rgba(9,48,58,.24);
+      isolation:isolate;
+    }
+    .gp-hero::before{
+      content:""; position:absolute; inset:0; z-index:-1; opacity:.16;
+      background-image:linear-gradient(rgba(255,255,255,.42) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.42) 1px,transparent 1px);
+      background-size:56px 56px;
+      mask-image:linear-gradient(120deg,transparent 20%,#000 90%);
+      -webkit-mask-image:linear-gradient(120deg,transparent 20%,#000 90%);
+    }
+    .gp-hero-art{
+      position:absolute; right:-10px; top:0; bottom:0; width:48%;
+      z-index:-1; opacity:.5; pointer-events:none;
+    }
+    .gp-kicker{
+      font:500 11px/1.6 var(--mono); letter-spacing:.18em;
+      color:var(--gp-green); margin-bottom:20px;
+      display:flex; align-items:center; gap:12px;
+    }
+    .gp-kicker::before{content:""; width:26px; height:1px; background:var(--gp-green)}
+    .gp-hero h2{
+      font-size:clamp(34px,5.4vw,58px); line-height:1.18; letter-spacing:-.045em;
+      font-weight:780; margin:0 0 14px; color:#fff;
+    }
+    .gp-hero-sub{
+      font-size:clamp(15px,2vw,20px); font-weight:500; color:var(--gp-green);
+      letter-spacing:.04em; margin:0 0 20px;
+    }
+    .gp-hero-desc{max-width:52ch; font-size:13px; line-height:1.95; color:rgba(233,250,244,.82); margin:0 0 34px}
+    .gp-hero-stats{
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;
+      border-top:1px solid rgba(255,255,255,.16); padding-top:24px;
+    }
+    .gp-hero-stat b{
+      display:block; font:700 clamp(20px,2.8vw,30px)/1.15 var(--mono);
+      letter-spacing:-.04em; color:#fff;
+    }
+    .gp-hero-stat span{display:block; font-size:11px; color:rgba(226,247,239,.68); margin-top:6px; line-height:1.5}
+    .gp-scroll{
+      position:absolute; right:26px; bottom:20px;
+      font:10px/1 var(--mono); letter-spacing:.12em; color:rgba(226,247,239,.6);
+      display:flex; align-items:center; gap:8px;
+    }
+    .gp-cover-link{
+      position:absolute; right:26px; top:22px;
+      font:10px/1 var(--mono); letter-spacing:.08em;
+      color:rgba(226,247,239,.62); text-decoration:none;
+      border:1px solid rgba(255,255,255,.18); border-radius:999px;
+      padding:7px 12px; transition:color .2s,border-color .2s;
+    }
+    .gp-cover-link:hover{color:#fff; border-color:var(--gp-green)}
+    .gp-scroll i{
+      display:block; width:1px; height:26px;
+      background:linear-gradient(var(--gp-green),transparent);
+      animation:gpdrop 2s ease-in-out infinite;
+    }
+    @keyframes gpdrop{0%,100%{transform:scaleY(.5);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+    /* ============ 导语 ============ */
+    .gp-lead{
+      margin:38px 0 12px; padding:0 4px;
+      display:grid; grid-template-columns:96px minmax(0,1fr); gap:20px;
+      align-items:start;
+    }
+    .gp-lead-mark{
+      font:700 11px/1.6 var(--mono); letter-spacing:.16em; color:var(--mint);
+      padding-top:6px; border-top:2px solid var(--mint);
+    }
+    .gp-lead p{font-size:15px; line-height:2.05; color:var(--ink); margin:0 0 16px}
+    .gp-lead p:last-child{margin-bottom:0}
+    .gp-lead strong{color:var(--title-a); font-weight:700}
+
+    /* ============ 总览信息图 ============ */
+    .gp-figure{margin:30px 0 42px}
+    .gp-figure a{display:block; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#fff}
+    .gp-figure img{display:block; width:100%; height:auto; cursor:zoom-in}
+    .gp-figure figcaption{
+      margin-top:10px; font-size:11px; color:var(--faint);
+      text-align:center; line-height:1.7;
+    }
+    .gp-figure-note{
+      display:inline-flex; align-items:center; gap:6px;
+      font:10px/1 var(--mono); color:var(--faint); margin-left:8px;
+    }
+
+    /* ============ 四段旅程 ============ */
+    .gp-stages{position:relative; margin-top:10px}
+    .gp-stages::before{
+      content:""; position:absolute; left:17px; top:26px; bottom:40px; width:1px;
+      background:linear-gradient(var(--gp-blue),var(--gp-green),var(--gp-amber));
+      opacity:.42;
+    }
+    .gp-stage{position:relative; padding-left:58px; margin-bottom:46px; scroll-margin-top:96px}
+    .gp-stage:last-child{margin-bottom:10px}
+    .gp-stage::before{
+      content:""; position:absolute; left:10px; top:14px;
+      width:15px; height:15px; border-radius:50%;
+      background:var(--bg-solid); border:3px solid var(--gp-blue);
+      box-shadow:0 0 0 5px var(--bg);
+    }
+    .gp-stage[data-tone="green"]::before{border-color:var(--gp-green)}
+    .gp-stage[data-tone="amber"]::before{border-color:var(--gp-amber)}
+    .gp-stage-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:12px; margin-bottom:6px}
+    .gp-stage-no{font:700 12px/1 var(--mono); color:var(--faint); letter-spacing:.08em}
+    .gp-stage-label{
+      display:inline-block; font-size:11px; font-weight:700; letter-spacing:.1em;
+      padding:4px 11px; border-radius:999px; color:var(--gp-ink-deep);
+      background:rgba(127,168,232,.24);
+    }
+    .gp-stage[data-tone="green"] .gp-stage-label{background:rgba(143,216,188,.30)}
+    .gp-stage[data-tone="amber"] .gp-stage-label{background:rgba(242,200,121,.30)}
+    .gp-stage h3{font-size:clamp(20px,2.6vw,26px); font-weight:740; letter-spacing:-.02em; margin:0; color:var(--title-a); line-height:1.4}
+    .gp-stage-summary{color:var(--muted); font-size:13px; margin:0 0 20px}
+
+    /* 数据块：网页原生重绘，深浅主题自适应 */
+    .gp-metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-bottom:22px}
+    .gp-metric{
+      border:1px solid var(--line); border-radius:12px; padding:14px 16px;
+      background:var(--glass); position:relative; overflow:hidden;
+    }
+    .gp-metric::after{
+      content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+      background:var(--gp-blue);
+    }
+    .gp-metric[data-tone="green"]::after{background:var(--gp-green)}
+    .gp-metric[data-tone="amber"]::after{background:var(--gp-amber)}
+    .gp-metric b{
+      display:block; font:700 clamp(20px,2.8vw,28px)/1.15 var(--mono);
+      letter-spacing:-.045em; color:var(--title-a);
+    }
+    .gp-metric b small{font:600 11px/1 var(--font); letter-spacing:0; margin-left:4px; color:var(--muted)}
+    .gp-metric span{display:block; font-size:11px; line-height:1.6; color:var(--muted); margin-top:6px}
+
+    .gp-stage-body p{font-size:14px; line-height:2.02; margin:0 0 14px; color:var(--ink)}
+    .gp-quote{
+      position:relative; margin:22px 0 0; padding:16px 20px 16px 22px;
+      border-left:3px solid var(--gp-green); border-radius:0 12px 12px 0;
+      background:var(--glass-2); font-size:13px; line-height:1.9; color:var(--ink);
+    }
+    .gp-quote p{margin:0 0 8px}
+    .gp-quote cite{display:block; font-style:normal; font-size:11px; color:var(--muted)}
+    .gp-quote cite b{color:var(--title-a); font-weight:700}
+    .gp-voices{display:grid; gap:8px; margin-top:10px}
+    .gp-voice{
+      padding:10px 16px; border-radius:10px; border:1px dashed var(--line-strong);
+      font-size:12px; line-height:1.8; color:var(--muted);
+    }
+    .gp-voice b{color:var(--title-a)}
+
+    /* ============ 结尾 ============ */
+    .gp-ending{
+      margin:44px 0 10px; padding:34px 36px; border-radius:var(--gp-radius);
+      background:linear-gradient(120deg,rgba(127,168,232,.14),rgba(143,216,188,.16),rgba(242,200,121,.12));
+      border:1px solid var(--line-strong);
+    }
+    .gp-ending .eyebrow{margin-bottom:12px}
+    .gp-ending p{font-size:15px; line-height:2; margin:0; color:var(--ink)}
+    .gp-ending b{color:var(--title-a)}
+
+    /* ============ 来源折叠 ============ */
+    .gp-source{margin:26px 0 8px; border:1px solid var(--line); border-radius:14px; background:var(--glass); overflow:hidden}
+    .gp-source summary{
+      cursor:pointer; padding:14px 20px; font-size:12px; font-weight:600;
+      color:var(--muted); list-style:none; display:flex; align-items:center; gap:10px;
+      transition:color .2s, background .2s;
+    }
+    .gp-source summary::-webkit-details-marker{display:none}
+    .gp-source summary::before{content:"+"; font:16px/1 var(--mono); color:var(--mint)}
+    .gp-source[open] summary::before{content:"−"}
+    .gp-source summary:hover{color:var(--ink); background:var(--glass-2)}
+    .gp-source-inner{padding:0 20px 18px}
+    .gp-source table{width:100%; border-collapse:collapse; font-size:11px; line-height:1.7; margin:0}
+    .gp-source th,.gp-source td{border:0; border-top:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top}
+    .gp-source th{color:var(--title-a); font-weight:600; width:44%; background:none}
+    .gp-source td{color:var(--muted)}
+
+    .gp-tail{
+      margin-top:18px; font:10px/1.8 var(--mono); color:var(--faint);
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .gp-tail a{color:var(--mint); text-decoration:none}
+
+    /* ============ 响应式 ============ */
+    @media (max-width:860px){
+      .gp-hero{padding:36px 26px 32px; min-height:auto}
+      .gp-hero-art{opacity:.24; width:70%}
+      .gp-hero-stats{grid-template-columns:repeat(2,1fr); gap:16px}
+      .gp-scroll{display:none}
+      .gp-lead{grid-template-columns:1fr; gap:8px}
+      .gp-lead-mark{border:0; padding:0}
+      .gp-metrics{grid-template-columns:1fr}
+      .gp-stage{padding-left:38px}
+      .gp-stages::before{left:9px}
+      .gp-stage::before{left:2px}
+      .gp-ending{padding:26px 22px}
+      .gp-source th{width:auto; display:block; border:0; padding-bottom:2px}
+      .gp-source td{display:block; border:0; padding-top:0; padding-bottom:10px}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .gp-scroll i{animation:none}
+      .gp *, .gp *::before,.gp *::after{transition:none!important}
+    }
+    html[data-theme="dark"] .gp-hero{box-shadow:0 22px 56px rgba(0,0,0,.34)}
+    html[data-theme="dark"] .gp-stage-label{color:#F3F8FF}
+    html[data-theme="dark"] .gp-metric::after{opacity:.8}
+    html[data-theme="dark"] .gp-figure a{background:#fff}
+  </style>
+
+  <!-- 章节导航 -->
+  <nav class="gp-rail" aria-label="特稿章节">
+    <a href="#gp-lead"><span class="rail-num">00</span>导语</a>
+    {stages.map((s) => <a href={`#gp-${s.key}`} data-rail={s.key}><span class="rail-num">{s.no}</span>{s.label}</a>)}
+    <a href="#gp-end"><span class="rail-num">05</span>尾声</a>
+    <span class="rail-end">SCROLL ↓</span>
+  </nav>
+
+  <!-- Hero -->
+  <header class="gp-hero">
+    <svg class="gp-hero-art" viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gpLine" x1="0" x2="1"><stop offset="0" stop-color="#8FD8BC"/><stop offset="1" stop-color="#7FA8E8"/></linearGradient>
+      </defs>
+      <g stroke="url(#gpLine)" fill="none" stroke-width="1.2" opacity=".85">
+        <path d="M60 330 L60 210 M60 210 L28 196 M60 210 L92 196 M60 210 L60 186"/>
+        <circle cx="60" cy="210" r="7" fill="#8FD8BC" stroke="none"/>
+        <path d="M170 300 L170 150 M170 150 L136 134 M170 150 L204 134 M170 150 L170 122"/>
+        <circle cx="170" cy="150" r="7" fill="#8FD8BC" stroke="none"/>
+        <path d="M288 270 L288 178 M288 178 L258 164 M288 178 L318 164 M288 178 L288 154"/>
+        <circle cx="288" cy="178" r="7" fill="#8FD8BC" stroke="none"/>
+        <path d="M405 250 L405 120 M405 120 L372 105 M405 120 L438 105 M405 120 L405 94"/>
+        <circle cx="405" cy="120" r="7" fill="#8FD8BC" stroke="none"/>
+        <path d="M0 372 Q160 346 300 364 T560 350" stroke-width="1.6"/>
+        <path d="M0 392 Q180 372 320 388 T560 376" stroke-width=".7" opacity=".5"/>
+      </g>
+      <g fill="#8FD8BC" opacity=".5">
+        <circle cx="222" cy="86" r="2"/><circle cx="356" cy="62" r="2"/><circle cx="470" cy="188" r="2"/>
+      </g>
+    </svg>
+    <a class="gp-cover-link" href={img('fig0_cover.png')} target="_blank" rel="noopener">查看原版封面 ↗</a>
+    <div class="gp-kicker">河北 · 京津冀生态环境支撑区 · 2026</div>
+    <h2>一度绿电的旅程</h2>
+    <p class="gp-hero-sub">从"守住青山"到"送出绿电"</p>
+    <p class="gp-hero-desc">
+      11月9日，河北省绿电交易洽谈会在张家口召开，200多家经营主体到场，意向交易电量97.3亿千瓦时。
+      看不见、摸不着的绿电成了洽谈桌上的抢手货——这一度电，既是生态账，也是发展账。
+    </p>
+    <div class="gp-hero-stats">
+      <div class="gp-hero-stat"><b>97.3<small>亿千瓦时</small></b><span>现场意向交易电量</span></div>
+      <div class="gp-hero-stat"><b>1104.1<small>亿千瓦时</small></b><span>上半年可再生能源发电量</span></div>
+      <div class="gp-hero-stat"><b>51<small>%</small></b><span>绿电供给占比（半年报）</span></div>
+      <div class="gp-hero-stat"><b>4600<small>万千瓦+</small></b><span>张家口风光装机</span></div>
+    </div>
+    <div class="gp-scroll"><span>向下读</span><i></i></div>
+  </header>
+
+  <!-- 导语 -->
+  <div class="gp-lead" id="gp-lead">
+    <div class="gp-lead-mark">PROLOGUE<br/>00</div>
+    <div>
+      <p>更值得琢磨的是问题变了。几年前，企业问的是"资源好不好、电价多少"；如今问的是"能不能并网、能不能消纳、绿证怎么核发、要不要配储"。问题之变，是阶段之变。</p>
+      <p>方向写在省第十一次党代会报告里：报告把"一地三区"作为引领河北发展的定向标，其中之一是<strong>京津冀生态环境支撑区</strong>，并提出"推动京津冀生态环境支撑区建设实现系统性重塑"。以往谈生态支撑，想到的是防风固沙、涵养水源；如今多了一层——坝上的风、平原的光，被转化为清洁电力，送进京津的负荷中心，也送进钢厂和机房。</p>
+    </div>
+  </div>
+
+  <!-- 原图：旅程总览 -->
+  <figure class="gp-figure">
+    <a href={img('fig1_journey.png')} target="_blank" rel="noopener" aria-label="放大查看旅程总览图">
+      <img src={img('fig1_journey.png')} alt="一度绿电的旅程：发得出、送得走、用得好、换挡四阶段示意图" loading="lazy" />
+    </a>
+    <figcaption>图1　一度绿电的旅程：发得出、送得走、用得好，换挡换的是机制<span class="gp-figure-note">点击放大</span></figcaption>
+  </figure>
+
+  <!-- 四段旅程 -->
+  <div class="gp-stages">
+    {stages.map((s, idx) => (
+      <article class="gp-stage" id={`gp-${s.key}`} data-tone={['blue','green','amber','blue'][idx]}>
+        <div class="gp-stage-head">
+          <span class="gp-stage-no">{s.no} / 04</span>
+          <span class="gp-stage-label">{s.label}</span>
+          <h3>{s.title}</h3>
+        </div>
+        <p class="gp-stage-summary">{s.summary}</p>
+
+        <div class="gp-metrics">
+          {s.metrics.map((m) => (
+            <div class="gp-metric" data-tone={m.tone}>
+              <b>{m.v}{m.unit && <small>{m.unit}</small>}</b>
+              <span>{m.t}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="gp-stage-body">
+          {s.body.map((p) => <p>{p}</p>)}
+        </div>
+
+        <blockquote class="gp-quote">
+          <p>"{s.quote.text}"</p>
+          <cite>—— <b>{s.quote.who}</b>，{s.quote.role}</cite>
+        </blockquote>
+        {s.voices && (
+          <div class="gp-voices">
+            {s.voices.map((v) => <div class="gp-voice">"<b>{v.who}</b>"：{v.text}　<span>· {v.role}</span></div>)}
+          </div>
+        )}
+
+        {s.image && (
+          <figure class="gp-figure">
+            <a href={img(s.image.src)} target="_blank" rel="noopener" aria-label={`放大查看：${s.image.cap}`}>
+              <img src={img(s.image.src)} alt={s.image.cap} loading="lazy" />
+            </a>
+            <figcaption>{s.image.cap}<span class="gp-figure-note">点击放大 · 原图</span></figcaption>
+          </figure>
+        )}
+      </article>
+    ))}
+  </div>
+
+  <!-- 尾声 -->
+  <section class="gp-ending" id="gp-end">
+    <div class="eyebrow">Epilogue / 05</div>
+    <p>
+      <b>10月29日，河北南网风光新能源装机突破6000万千瓦，达到6000.33万千瓦。</b>
+      从2025年底突破5000万千瓦，到超过6000万千瓦，用了不到一年；到"十五五"末，仅河北南网的风光新能源装机，预计就将达到8500万千瓦。
+      风从坝上来，光从平原起。这一度电越过燕山，落进京津的灯里，也落进河北企业的成本表里。
+    </p>
+  </section>
+
+  <!-- 数据来源 -->
+  <details class="gp-source">
+    <summary>数据来源与口径说明（{sources.length} 条）</summary>
+    <div class="gp-source-inner">
+      <table>
+        <thead><tr><th>文中数据</th><th>出处</th></tr></thead>
+        <tbody>
+          {sources.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="gp-tail">
+    <span>数据均据公开报道核对，口径已随文标注</span>
+    <a href="#gp-top">↑ 回到开头</a>
+  </div>
+</section>
+
+<script>
+  // 章节高亮：滚动时同步导航状态，点击后平滑定位由 CSS scroll-behavior 承担。
+  const rail = document.querySelectorAll<HTMLAnchorElement>('.gp-rail a[data-rail]');
+  if (rail.length && 'IntersectionObserver' in window) {
+    const targets = Array.from(rail)
+      .map((a) => document.getElementById(`gp-${a.dataset.rail}`))
+      .filter((el): el is HTMLElement => Boolean(el));
+    const setActive = (id: string | null) => {
+      rail.forEach((a) => a.classList.toggle('active', a.dataset.rail === id));
+    };
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.id.replace('gp-', ''));
+    }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+    targets.forEach((t) => io.observe(t));
+  }
+
+  // 复用站点灯箱：BaseLayout 自带的 #lightbox 只绑定 .prose img，特稿图在此补绑。
+  const lightbox = document.getElementById('lightbox') as HTMLElement | null;
+  document.querySelectorAll<HTMLImageElement>('.gp-figure img').forEach((img) => {
+    img.addEventListener('click', () => {
+      if (!lightbox) return;
+      const target = lightbox.querySelector('img');
+      if (target) target.src = img.currentSrc || img.src;
+      lightbox.classList.add('open');
+    });
+  });
+</script>

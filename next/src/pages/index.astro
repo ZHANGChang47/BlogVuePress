@@ -74,10 +74,10 @@ const statusLabel = { online: '已上线', beta: '公测中', wip: '开发中', 
     </section>
 
     <section class="stats" aria-label="站点数据">
-      <div class="stat"><b data-count={total}>{total}</b><span>篇笔记</span></div>
-      <div class="stat"><b data-count={sections.length}>{sections.length}</b><span>个分区</span></div>
-      <div class="stat"><b>{(words / 10000).toFixed(1)}</b><span>万字正文</span></div>
-      <div class="stat"><b data-count={tags.length}>{tags.length}</b><span>个标签</span></div>
+      <div class="stat"><svg class="ico"><use href="#i-file" /></svg><b data-count={total}>{total}</b><span>篇笔记</span></div>
+      <div class="stat"><svg class="ico"><use href="#i-layers" /></svg><b data-count={sections.length}>{sections.length}</b><span>个分区</span></div>
+      <div class="stat"><svg class="ico"><use href="#i-text" /></svg><b>{(words / 10000).toFixed(1)}</b><span>万字正文</span></div>
+      <div class="stat"><svg class="ico"><use href="#i-tag" /></svg><b data-count={tags.length}>{tags.length}</b><span>个标签</span></div>
     </section>
 
     <div class="view-strip" data-view-counter aria-label="站点浏览数据">
@@ -102,6 +102,7 @@ const statusLabel = { online: '已上线', beta: '公测中', wip: '开发中', 
             const d = dayOf(item.stamp);
             return (
               <a class={`update-card reveal${item.kind === 'tool' ? ' update-card--tool' : ''}`} href={item.href}>
+                <span class="u-type"><svg class="ico"><use href={item.kind === 'tool' ? '#i-tools' : '#i-file'} /></svg></span>
                 <span class="u-date"><b>{d.day}</b><i>{d.ym}</i></span>
                 <span class="u-body">
                   <b>{item.icon && <span class="u-ico">{item.icon}</span>}{item.title}</b>
