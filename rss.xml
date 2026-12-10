@@ -5,7 +5,15 @@
     <link>https://zhangchang47.github.io/BlogVuePress/</link>
     <description>张弓折扇风雨历，畅叙平生快意！</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 03 Dec 2026 05:31:50 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 08:16:49 GMT</lastBuildDate>
+    <item>
+      <title>一度绿电的旅程</title>
+      <link>https://zhangchang47.github.io/BlogVuePress/pages/e7a3c1/</link>
+      <guid isPermaLink="true">https://zhangchang47.github.io/BlogVuePress/pages/e7a3c1/</guid>
+      <pubDate>Thu, 10 Dec 2026 16:12:00 GMT</pubDate>
+      <category>绿电观察</category>
+      <description>11月9日，河北省绿电交易洽谈会暨电力市场知识宣讲会在张家口召开，200多家经营主体到场，意向交易电量97.3亿千瓦时。看不见、摸不着的绿电成了洽谈桌上的抢手货，河北的能源格局正在换挡。</description>
+    </item>
     <item>
       <title>中秋游漫山花溪谷</title>
       <link>https://zhangchang47.github.io/BlogVuePress/pages/c8f3a1/</link>
@@ -317,14 +325,6 @@
       <pubDate>Fri, 03 Feb 2023 23:43:36 GMT</pubDate>
       <category>Spring生态</category>
       <description>0、学习目标 1、SpringSecurity简介 1.1、安全框架概述 什么是安全框架？ 解决系统安全问题的框架。如果没有安全框架，我们需要手动处理每个资源的访问控制，非常麻烦。使用安全框架，我们可以通过配置的方式实现对资源的访问限制。 1.2、常用安全框架 Spring Se</description>
-    </item>
-    <item>
-      <title>SpringSecurity与JWT</title>
-      <link>https://zhangchang47.github.io/BlogVuePress/pages/7e884d/</link>
-      <guid isPermaLink="true">https://zhangchang47.github.io/BlogVuePress/pages/7e884d/</guid>
-      <pubDate>Fri, 03 Feb 2023 23:43:36 GMT</pubDate>
-      <category>Spring生态</category>
-      <description>1、常见的认证机制 1.1、HTTP Basic Auth HTTP Basic Auth简单点说明就是每次请求API时都提供用户的username和password，简言之，Basic Auth是配合RESTful API 使用的最简单的认证方式，只需提供用户名密码即可，但由于</description>
     </item>
   </channel>
 </rss>
