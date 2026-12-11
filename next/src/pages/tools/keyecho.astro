@@ -25,6 +25,12 @@ const shot = (n: string) => `${base}media/keyecho/${n}`;
       <span class="chip">零采样 · 程序合成</span>
       <span class="chip">不保存按键内容</span>
     </div>
+    <div class="ke-buy">
+      <a class="ke-buy-btn" href="https://afdian.com/item/2c02983ef51211f1bed652540083324c" target="_blank" rel="noopener noreferrer">
+        前往爱发电下载 <span aria-hidden="true">↗</span>
+      </a>
+      <span class="ke-buy-note">¥18 · 付费后自动获取网盘下载链接</span>
+    </div>
   </div>
 
   <div class="ke-body">
@@ -245,6 +251,15 @@ const shot = (n: string) => `${base}media/keyecho/${n}`;
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
   .chip{padding:6px 14px;border-radius:999px;font-size:11px;font-weight:600;
     background:var(--glass-2);border:1px solid var(--line);color:var(--muted)}
+  .ke-buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px;
+    padding-top:20px;border-top:1px solid var(--line)}
+  .ke-buy-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:var(--radius-sm);
+    font:700 13px/1 var(--font);text-decoration:none;color:var(--pri-ink);
+    background:linear-gradient(135deg,var(--pri-a),var(--pri-b));
+    box-shadow:0 6px 18px var(--glow-1);transition:transform .18s ease,box-shadow .18s ease}
+  .ke-buy-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--glow-1)}
+  .ke-buy-btn span{font-size:15px}
+  .ke-buy-note{font-size:11px;line-height:1.6;color:var(--faint)}
   .ke-body{margin-top:24px}
   .ke-ch{margin-top:56px}
   .ke-ch h2{font-size:22px;margin:0 0 6px;letter-spacing:-.03em;font-weight:740;

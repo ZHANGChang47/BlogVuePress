@@ -14,9 +14,11 @@ interface Props {
   chips: string[];
   shots: Shot[];
   sourceNote?: string;
+  buyUrl?: string;
+  buyPrice?: string;
 }
 
-const { title, eyebrow, description, chips, shots, sourceNote } = Astro.props;
+const { title, eyebrow, description, chips, shots, sourceNote, buyUrl, buyPrice } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
 <BaseLayout title={title} description={description}>
@@ -35,6 +37,14 @@ const base = import.meta.env.BASE_URL;
     <div class="td-chips">
       {chips.map((chip) => <span class="td-chip">{chip}</span>)}
     </div>
+    {buyUrl && (
+      <div class="td-buy">
+        <a class="td-buy-btn" href={buyUrl} target="_blank" rel="noopener noreferrer">
+          前往爱发电下载 <span aria-hidden="true">↗</span>
+        </a>
+        <span class="td-buy-note">{buyPrice ? `${buyPrice} · ` : ''}付费后自动获取网盘下载链接</span>
+      </div>
+    )}
   </div>
 
   {shots.map((shot) => (
@@ -61,6 +71,16 @@ const base = import.meta.env.BASE_URL;
   .td-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
   .td-chip { padding:6px 14px; border-radius:999px; font-size:11px; font-weight:600;
     background:var(--glass-2); border:1px solid var(--line); color:var(--muted); }
+  .td-buy { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:24px;
+    padding-top:20px; border-top:1px solid var(--line); }
+  .td-buy-btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:var(--radius-sm);
+    font:700 13px/1 var(--font); text-decoration:none; color:var(--pri-ink);
+    background:linear-gradient(135deg, var(--pri-a), var(--pri-b));
+    box-shadow:0 6px 18px var(--glow-1);
+    transition:transform .18s ease, box-shadow .18s ease; }
+  .td-buy-btn:hover { transform:translateY(-2px); box-shadow:0 10px 24px var(--glow-1); }
+  .td-buy-btn span { font-size:15px; }
+  .td-buy-note { font-size:11px; line-height:1.6; color:var(--faint); }
   .td-shot { margin:24px 0 0; }
   .td-shot-img { display:block; width:100%; height:auto; border-radius:14px;
     border:1px solid var(--line); box-shadow:var(--shadow); }
