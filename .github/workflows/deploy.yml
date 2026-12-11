@@ -1,31 +1,59 @@
-# name: Build And Deploy
+name: Build And Deploy
 
-# #在 master 分支发生 push 事件时触发
-# on:
-#   push:
-#     branches:
-#       - master
-# env: # 设置环境变量
-#   TZ: Asia/Shanghai # 时区（设置时区可使页面中的 最近更新时间 使用时区时间）
-# # 工作流
-# jobs:
-#   build-and-deploy:
-#     runs-on: ubuntu-latest ## 运行在最新虚拟机环境ubuntu
-#     steps:
-#       - name: Checkout
-#         uses: actions/checkout@main ## 使用的动作。格式：userName/repoName。作用：检出仓库，获取源码。
-#         with:
-#           persist-credentials: false
-#           fetch-depth: 0
-#       - name: Build and Deploy
-#         uses: jenkey2011/vuepress-deploy@master
-#         env: # 设置环境变量
-#           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
-#           # 注意替换为你的 Gitee 仓库地址，仓库名严格区分大小写，一般地址和仓库名一致，如果地址改了，仓库名不改，要以地址为准（地址仅需后缀，即 https://gitee.com/<username>/xxx 的 xxx 即可）
-#           TARGET_REPO:
-#             xustudyxu/xustudyxu.github.io
-#             # 要部署的分支，默认是 master，若是其他分支，则需要指定（指定的分支必须存在）
-#           TARGET_BRANCH: gh-pages
-#           BUILD_SCRIPT: npm install && npm run build
-#           BUILD_DIR: docs/.vuepress/dist/
-#           CNAME: docs.frxcat.fun
+# push 到 main 时自动构建 Astro 站点并发布到 gh-pages 分支
+# 也支持在 Actions 页面手动点击运行（workflow_dispatch）
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# GITHUB_TOKEN 需要写权限才能推送 gh-pages 分支
+permissions:
+  contents: write
+
+env:
+  TZ: Asia/Shanghai # 让"最近更新"时间用北京时间
+  BUILD_DIR: next
+
+# 同一分支的多次推送不并发部署，避免竞态
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          # Astro 7 要求 node >=22.22.0，此处必须用 22
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: next/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ${{ env.BUILD_DIR }}
+        run: npm ci
+
+      - name: Build site
+        working-directory: ${{ env.BUILD_DIR }}
+        run: npm run build
+
+      - name: Deploy to gh-pages
+        if: github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./next/dist
+          publish_branch: gh-pages
+          enable_jekyll: false
+          commit_message: 'deploy: Astro 静态产物自动部署'
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
